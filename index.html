@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HappyCheon 카드뉴스</title>
+<meta name="description" content="글과 사진으로 카드뉴스를 만들고 이미지, PDF, 영상으로 받는 웹앱">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFD02E'/%3E%3Cpath d='M8 15c2 9 14 9 16 0' fill='none' stroke='%231C1A35' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700;900&family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-tab="make">
+<header class="top">
+  <h1 class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FFD02E"/><path d="M8 15c2 9 14 9 16 0" fill="none" stroke="#1C1A35" stroke-width="3.4" stroke-linecap="round"/></svg>HappyCheon <span>카드뉴스</span></h1>
+  <input id="pname" class="pname" aria-label="작업 이름" maxlength="80">
+  <span id="saved" class="saved" role="status"></span>
+  <div class="acts">
+    <button class="b ic" id="undo" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기">↶</button>
+    <button class="b ic" id="redo" title="다시 하기 (Ctrl+Y)" aria-label="다시 하기">↷</button>
+    <button class="b" id="openProjects">내 작업</button>
+    <button class="b" id="openCloud">클라우드</button>
+    <button class="b pri" id="openExport">내보내기</button>
+  </div>
+</header>
+
+<main class="app">
+  <nav class="tabs" id="tabs" aria-label="편집 메뉴">
+    <button data-t="make">만들기</button><button data-t="card" class="mob">카드 수정</button><button data-t="design">디자인</button>
+    <button data-t="photo">사진</button><button data-t="deco">꾸미기</button><button data-t="brand">브랜드</button><button data-t="caption">캡션</button>
+  </nav>
+
+  <aside class="left">
+    <section data-p="make">
+      <h2>글 붙여넣기</h2>
+      <p class="note">블로그 글이나 메모를 넣으면 제목, 목록, 문단을 알아보고 카드로 나눠요.</p>
+      <textarea id="src" rows="9" aria-label="카드로 만들 글" placeholder="여기에 글을 붙여넣으세요.&#10;&#10;소제목은 앞뒤로 한 줄 띄우고,&#10;목록은 - 로 시작하면 잘 나눠져요."></textarea>
+      <div class="seg" id="srcMode"><button data-v="short" class="on">핵심만</button><button data-v="full">전부 담기</button></div>
+      <button class="b pri wide" id="fromText">글을 카드로 나누기</button>
+
+      <h2>AI로 만들기</h2>
+      <p class="note">요청문을 복사해 쓰시는 AI(클로드, 챗GPT, 제미나이)에 붙여넣고, 받은 답을 여기에 넣으면 돼요. 별도 키가 필요 없어요.</p>
+      <label>주제<input id="topic" placeholder="예: 겨울철 난방비 줄이는 법"></label>
+      <div class="two"><label>읽는 사람<input id="target" placeholder="예: 1인 가구"></label>
+      <label>카드 수<select id="count"><option>5</option><option selected>7</option><option>10</option><option>12</option></select></label></div>
+      <label>말투<select id="tone"><option>친근한 존댓말</option><option>전문적이고 간결하게</option><option>재미있고 발랄하게</option><option>차분하고 감성적으로</option></select></label>
+      <button class="b wide" id="copyPrompt">1. 요청문 복사</button>
+      <textarea id="aiAnswer" rows="4" aria-label="AI의 답" placeholder="AI의 답을 여기에 붙여넣으세요"></textarea>
+      <button class="b pri wide" id="fromAi">2. 답으로 카드 만들기</button>
+
+      <h2>빈 틀로 시작</h2>
+      <p class="note">위에 적은 주제로 카드 순서를 잡아 드려요. 내용은 직접 채워요.</p>
+      <div class="grid2" id="starters"></div>
+    </section>
+
+    <section data-p="design">
+      <h2>크기</h2><div class="seg" id="ratio"></div>
+      <h2>색 조합</h2><div class="themes" id="themes"></div>
+      <div class="three"><label>배경<input type="color" data-g="bg"></label><label>글자<input type="color" data-g="fg"></label><label>포인트<input type="color" data-g="ac"></label></div>
+      <label class="ck"><input type="checkbox" data-g="ends">첫 장과 끝 장을 포인트 색으로</label>
+      <h2>글꼴</h2><div class="fonts" id="fonts"></div>
+      <h2>배경 무늬</h2><div class="chips" id="decos"></div>
+      <label class="ck"><input type="checkbox" data-g="page">쪽 번호 표시</label>
+    </section>
+
+    <section data-p="photo">
+      <h2>사진</h2>
+      <p class="note">사진을 누르면 지금 카드에 들어가요. 사진은 이 브라우저에 저장되고, 클라우드에 올릴 때만 밖으로 나가요.</p>
+      <label class="drop" id="drop"><input type="file" id="files" accept="image/*" multiple>사진을 고르거나 여기에 끌어다 놓기</label>
+      <div class="lib" id="lib"></div>
+      <button class="b wide" id="spread">사진을 카드에 차례로 넣기</button>
+    </section>
+
+    <section data-p="deco">
+      <h2>글 넣기</h2>
+      <div class="grid2"><button class="b" data-add="text">글자</button><button class="b" data-add="label">배경 있는 글자</button></div>
+      <h2>얼굴·번호판 가리기</h2><button class="b wide" data-add="mosaic">모자이크 넣기</button>
+      <h2>도형</h2><div class="grid3" id="shapes"></div>
+      <h2>스티커</h2><div class="stk" id="stickers"></div>
+      <p class="note">카드 위에서 끌어 옮기고, 모서리 점으로 크기를 바꿔요. 사진을 스티커처럼 놓으려면 사진 메뉴에서 '위에 얹기'를 누르세요.</p>
+    </section>
+
+    <section data-p="brand">
+      <h2>브랜드</h2>
+      <label>이름<input data-b="name" placeholder="예: HappyCheon" maxlength="30"></label>
+      <label>SNS 계정<input data-b="handle" placeholder="예: happycheon" maxlength="40"></label>
+      <div class="lbl">로고 <small>배경이 투명한 PNG가 좋아요</small></div>
+      <div class="logoRow"><img id="logoImg" alt="올린 로고" hidden><label class="b">로고 고르기<input type="file" id="logoFile" accept="image/*" hidden></label><button class="b" id="logoDel">로고 빼기</button></div>
+      <label class="ck"><input type="checkbox" data-b="show">카드에 브랜드 표시</label>
+      <button class="b wide" id="brandSave">새 작업에도 이 브랜드와 디자인 쓰기</button>
+    </section>
+
+    <section data-p="caption">
+      <h2>SNS 캡션</h2>
+      <div class="seg" id="plats"></div>
+      <textarea id="cap" rows="13" aria-label="캡션"></textarea>
+      <p class="note" id="capCount"></p>
+      <label>해시태그<textarea id="tags" rows="3"></textarea></label>
+      <div class="grid2"><button class="b" id="capMake">카드 내용으로 채우기</button><button class="b pri" id="capCopy">캡션 복사</button></div>
+      <p class="note">SNS마다 따로 저장돼요. '채우기'를 누를 때만 글이 바뀌어요.</p>
+    </section>
+  </aside>
+
+  <section class="mid">
+    <div class="stage" id="stage"><div class="wrap" id="wrap"><canvas id="big" aria-label="선택한 카드"></canvas><div id="ov"><i class="gx"></i><i class="gy"></i><div id="sel" hidden><b data-h="size" title="크기"></b><b data-h="rot" title="돌리기"></b></div></div></div></div>
+    <p class="warn" id="warn" role="status" hidden></p>
+    <div class="cbar">
+      <button class="b" id="addCard">＋ 카드 추가</button><button class="b" id="dupCard">복제</button>
+      <button class="b" id="mvL" aria-label="앞으로 옮기기">← 앞으로</button><button class="b" id="mvR" aria-label="뒤로 옮기기">뒤로 →</button><button class="b" id="delCard">삭제</button>
+    </div>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <aside class="right">
+    <div id="elPanel" hidden>
+      <h2 id="elName">요소</h2>
+      <label data-e="text">글자<textarea id="elText" rows="2"></textarea></label>
+      <label data-e="text">글꼴<select id="elFont"></select></label>
+      <label data-e="text">글자 크기<input type="range" id="elS" min="0.02" max="0.3" step="0.005"></label>
+      <label data-e="color">색<input type="color" id="elColor"></label>
+      <label data-e="text">글자 배경<span class="row"><input type="checkbox" id="elBoxOn" aria-label="글자 배경 쓰기"><input type="color" id="elBox"></span></label>
+      <label data-e="op">진하기<input type="range" id="elOp" min="0.05" max="1" step="0.05"></label>
+      <div class="grid2"><button class="b" id="elFront">맨 앞으로</button><button class="b" id="elBack">맨 뒤로</button><button class="b" id="elDup">복제</button><button class="b" id="elDel">삭제</button></div>
+      <button class="b wide" id="elAll">모든 카드에 똑같이 넣기</button>
+      <button class="b wide" id="elDone">카드 수정으로 돌아가기</button>
+    </div>
+    <div id="cardPanel">
+      <h2 id="cName">카드 1</h2>
+      <div class="lbl">카드 모양</div><div class="lays" id="lays"></div>
+      <label>제목<textarea data-c="title" id="cTitle" rows="2"></textarea></label>
+      <label>내용 <small id="hint"></small><textarea data-c="body" id="cBody" rows="6"></textarea></label>
+      <label>태그 <small>색 있는 작은 글자</small><input data-c="tag"></label>
+      <div id="photoOpt">
+        <div class="lbl">사진</div><div class="ims" id="cImgs"></div>
+        <label id="placeL">사진 자리<select data-c="place" id="place"></select></label>
+        <label>사진 확대<input type="range" id="iz" min="1" max="4" step="0.02"></label>
+        <div class="two"><label>좌우<input type="range" id="ix" min="0" max="1" step="0.01"></label><label>위아래<input type="range" id="iy" min="0" max="1" step="0.01"></label></div>
+        <label id="dimL">사진 어둡게<input type="range" data-c="dim" min="0" max="0.9" step="0.05"></label>
+      </div>
+      <label>글자 크기<input type="range" data-c="scale" min="0.6" max="1.5" step="0.05"></label>
+      <div class="two"><label>가로 정렬<select data-c="align"><option value="auto">자동</option><option value="left">왼쪽</option><option value="center">가운데</option></select></label>
+      <label>세로 위치<select data-c="va"><option value="auto">자동</option><option value="top">위</option><option value="middle">가운데</option><option value="bottom">아래</option></select></label></div>
+      <details><summary>이 카드만 다른 색 쓰기</summary>
+        <div class="three"><label>배경<input type="color" data-cc="bg"></label><label>글자<input type="color" data-cc="fg"></label><label>포인트<input type="color" data-cc="ac"></label></div>
+        <label>배경 무늬<select data-c="deco" id="cDeco"></select></label>
+      </details>
+      <button class="b wide" id="cReset">위치와 색 처음대로</button>
+    </div>
+  </aside>
+</main>
+
+<dialog id="dProjects"><form method="dialog"><h2>내 작업</h2><button class="x" aria-label="닫기">×</button></form>
+  <div class="row"><button class="b pri" id="newProject">새 작업</button><button class="b" id="backup">지금 작업을 파일로 저장</button><label class="b">파일 불러오기<input type="file" id="restore" accept=".json,application/json" hidden></label></div>
+  <p class="note">작업은 이 브라우저에 자동 저장돼요. 인터넷 사용 기록을 지우면 함께 지워질 수 있으니 중요한 작업은 파일이나 클라우드에도 저장하세요.</p>
+  <div class="plist" id="plist"></div></dialog>
+
+<dialog id="dExport"><form method="dialog"><h2>내보내기</h2><button class="x" aria-label="닫기">×</button></form>
+  <div class="two"><label>이미지 형식<select id="fmt"><option value="png">PNG (선명하게)</option><option value="jpg">JPG (작은 용량)</option></select></label>
+  <label>영상에서 한 장당<select id="sec"><option value="2">2초</option><option value="3" selected>3초</option><option value="4">4초</option><option value="5">5초</option></select></label></div>
+  <div class="grid2"><button class="b" data-x="one">지금 카드만</button><button class="b pri" data-x="zip">전체 ZIP (캡션 포함)</button><button class="b" data-x="pdf">PDF</button><button class="b" data-x="video">영상 (소리 없음)</button></div>
+  <div id="prog" hidden><progress max="1" value="0"></progress><p class="note" id="progT"></p><button class="b" id="cancelV">영상 만들기 취소</button></div></dialog>
+
+<dialog id="dCloud"><form method="dialog"><h2>클라우드 저장</h2><button class="x" aria-label="닫기">×</button></form><div id="cloudBody"></div></dialog>
+<dialog id="dAsk"><form method="dialog"><h2 id="askT"></h2><p id="askM"></p><div class="row end"><button class="b" value="">취소</button><button class="b pri" value="ok" id="askOk">확인</button></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="js/data.js"></script><script src="js/render.js"></script><script src="js/parse.js"></script>
+<script src="js/store.js"></script><script src="js/cloud.js"></script><script src="js/app.js"></script>
+</body>
+</html>
