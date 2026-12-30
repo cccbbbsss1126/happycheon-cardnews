@@ -23,6 +23,7 @@
     <button class="b" id="openCloud">클라우드</button>
     <button class="b pri" id="openExport">내보내기</button>
   </div>
+  <button class="b man" id="openManual">메뉴얼보기</button>
 </header>
 
 <main class="app">
@@ -162,6 +163,7 @@
   <div id="prog" hidden><progress max="1" value="0"></progress><p class="note" id="progT"></p><button class="b" id="cancelV">영상 만들기 취소</button></div></dialog>
 
 <dialog id="dCloud"><form method="dialog"><h2>클라우드 저장</h2><button class="x" aria-label="닫기">×</button></form><div id="cloudBody"></div></dialog>
+<dialog id="dManual" aria-label="사용 설명서"><div class="mbar"><h2>사용 설명서</h2><button class="b" id="manPrint">인쇄 · PDF 저장</button><a class="b" id="manNew" href="manual.html" target="_blank" rel="noopener">새 창으로 보기</a><button class="b pri" id="manClose">닫기</button></div><iframe id="manFrame" title="사용 설명서"></iframe></dialog>
 <dialog id="dAsk"><form method="dialog"><h2 id="askT"></h2><p id="askM"></p><div class="row end"><button class="b" value="">취소</button><button class="b pri" value="ok" id="askOk">확인</button></div></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 

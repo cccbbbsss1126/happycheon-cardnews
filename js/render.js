@@ -187,7 +187,7 @@
         R.forEach((r, i) => {
           let sz = s2(big); ctx.font = `${F.w} ${sz}px "${F.f}", sans-serif`;
           const mw = ctx.measureText(r[0]).width; if (mw > w) sz *= w / mw;
-          add({ h: sz * 1.08, draw(X, Y) { ctx.font = `${F.w} ${sz}px "${F.f}", sans-serif`; ctx.fillStyle = S.acT; ctx.textAlign = center ? 'center' : 'left'; ctx.textBaseline = 'middle'; ctx.fillText(r[0], center ? X + w / 2 : X - sz * .03, Y + sz * .57); } }, i ? 34 : 30);
+          add({ h: sz * 1.24, draw(X, Y) { ctx.font = `${F.w} ${sz}px "${F.f}", sans-serif`; ctx.fillStyle = S.acT; ctx.textAlign = center ? 'center' : 'left'; ctx.textBaseline = 'middle'; ctx.fillText(r[0], center ? X + w / 2 : X - sz * .03, Y + sz * .57); } }, i ? 34 : 30);
           if (r[1]) add(t(r.slice(1).join(' '), w, 42, { al: S.al }), 6);
         }); break;
       }

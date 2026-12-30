@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HappyCheon 카드뉴스 사용 설명서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Jua&display=swap">
+<style>
+:root{--ink:#1c1a35;--mut:#5d5c75;--line:#d9dbe6;--sun:#ffd02e;--red:#e5261b;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 "IBM Plex Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.cover{background:var(--sun);padding:52px 24px 44px}
+.cover>div,main{max-width:860px;margin:auto}
+.cover p{margin:0}.cover .brand{font:400 21px Jua,sans-serif}
+h1{font:400 clamp(38px,8vw,64px)/1.15 Jua,sans-serif;margin:10px 0 16px}
+.cover img{width:100%;border-radius:12px;margin-top:30px;border:0}
+main{padding:36px 24px 70px}
+h2{font:400 clamp(25px,4.6vw,33px)/1.3 Jua,sans-serif;margin:0 0 10px;display:flex;gap:14px;align-items:center}
+h2 b{flex:none;min-width:50px;height:50px;padding:0 10px;border-radius:14px;background:var(--ink);color:var(--sun);display:grid;place-items:center;font-weight:400}
+h3{font-size:20px;margin:30px 0 8px}
+section{padding:46px 0 0;margin-top:46px;border-top:2px solid var(--ink)}
+p{margin:0 0 12px}
+img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+figure{margin:20px 0}figcaption{color:var(--mut);font-size:15px;margin-top:7px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin:20px 0}.pair figure{margin:0}
+.half{display:grid;grid-template-columns:minmax(0,350px) 1fr;gap:28px;align-items:start;margin-top:20px}.half figure{margin:0}
+.half>div>:first-child{margin-top:0}
+ol.n{list-style:none;padding:0;margin:18px 0;counter-reset:a}
+ol.n>li{counter-increment:a;position:relative;padding:3px 0 3px 45px;margin-bottom:9px;min-height:36px}
+ol.n>li::before{content:counter(a);position:absolute;left:0;top:3px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:grid;place-items:center;line-height:1}
+.key{font-weight:700;background:#fff0b3;padding:1px 7px;border-radius:6px}
+pre{background:#f4f5fa;border:1px solid var(--line);border-radius:10px;padding:16px 18px;font:16px/1.65 "IBM Plex Sans KR","Malgun Gothic",sans-serif;white-space:pre-wrap;margin:12px 0;position:relative}
+code{background:#f4f5fa;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font:inherit}
+.copy{position:absolute;right:10px;top:10px;border:0;background:var(--ink);color:#fff;border-radius:8px;padding:7px 13px;font:600 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.tip{background:#eaf0ff;border-radius:10px;padding:14px 18px;margin:18px 0}.warn{background:#ffece9}
+.tip b:first-child{display:block}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--ink);color:#fff}
+td:first-child{font-weight:600}
+.toc{columns:2;column-gap:34px;list-style:none;padding:0;margin:14px 0 0}
+.toc a{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;break-inside:avoid}.toc a:hover{background:#fff7d6}
+.toc b{min-width:26px;color:var(--red)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:16px 0}.flow li{background:var(--sun);border-radius:9px;padding:8px 14px;font-weight:700}.flow li+li::before{content:"→ "}
+.top{display:inline-block;margin-top:14px;color:var(--mut);font-size:15px}
+:focus-visible{outline:3px solid #2b45e0;outline-offset:2px}
+@media(max-width:640px){body{font-size:16px}.pair,.half{grid-template-columns:1fr}.toc{columns:1}.cover{padding:34px 18px}main{padding:26px 18px 60px}.half figure{max-width:350px}th,td{padding:8px}}
+@media print{@page{size:A4;margin:14mm}body{font-size:11pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cover{border-radius:12px;padding:30px}main{padding:16px 0 0;max-width:none}section{break-before:page;border:0;margin:0;padding:0}.top,.copy{display:none}figure,table,pre,.tip,ol.n>li{break-inside:avoid}h2,h3{break-after:avoid}figure img{max-height:165mm;width:auto}.pair img{max-height:88mm}.half{grid-template-columns:270px 1fr}pre{font-size:10.5pt}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="cover" id="top"><div>
+  <p class="brand">HappyCheon 카드뉴스</p>
+  <h1>사용 설명서</h1>
+  <p>떡볶이 가게 후기를 카드뉴스 5장으로 만들어 봅니다. 그림의 빨간 번호와 설명 번호가 같으니 그대로 따라 하세요.</p>
+  <img src="manual/00-finish.jpg" alt="이 설명서를 따라 하면 완성되는 떡볶이 카드뉴스 5장">
+</div></header>
+<main>
+  <h2>차례</h2>
+  <ol class="toc">
+    <li><a href="#s1"><b>1</b>화면 둘러보기</a></li><li><a href="#s2"><b>2</b>새 작업 만들기</a></li><li><a href="#s3"><b>3</b>글을 카드로 바꾸기</a></li><li><a href="#s4"><b>4</b>글 고치기</a></li><li><a href="#s5"><b>5</b>카드 모양과 순서 바꾸기</a></li><li><a href="#s6"><b>6</b>사진 넣기</a></li><li><a href="#s7"><b>7</b>얼굴 가리기와 스티커</a></li><li><a href="#s8"><b>8</b>색과 글꼴 바꾸기</a></li><li><a href="#s9"><b>9</b>이름과 로고 넣기</a></li><li><a href="#s10"><b>10</b>SNS에 올릴 글 만들기</a></li><li><a href="#s11"><b>11</b>파일로 받기</a></li><li><a href="#s12"><b>12</b>휴대폰에서 이어 하기</a></li><li><a href="#s13"><b>13</b>AI에게 내용 맡기기</a></li><li><a href="#s14"><b>14</b>막힐 때 보기</a></li>
+  </ol>
+  <h3>바쁠 때는 이것만</h3>
+  <ul class="flow"><li>새 작업</li><li>글 붙여넣기</li><li>카드로 나누기</li><li>사진 넣기</li><li>내보내기</li></ul>
+
+<section id="s1"><h2><b>1</b>화면 둘러보기</h2>
+  <p>크롬이나 엣지에서 <a href="https://cccbbbsss1126.github.io/happycheon-cardnews/" target="_blank" rel="noopener">카드뉴스 주소</a>를 열면 이런 화면이 나옵니다.</p>
+  <figure><img src="manual/01-screen.jpg" alt="앱 전체 화면. 다섯 구역에 번호가 붙어 있음"></figure>
+  <ol class="n"><li><span class="key">메뉴</span> 글, 디자인, 사진, 꾸미기를 고르는 곳입니다.</li><li><span class="key">지금 고치는 카드</span> 바뀐 모습이 바로 보입니다.</li><li><span class="key">카드 목록</span> 누르면 그 카드를 고칠 수 있습니다.</li><li><span class="key">카드 수정</span> 고른 카드의 글과 모양을 바꿉니다.</li><li><span class="key">위쪽 단추</span> 되돌리기, 내 작업, 클라우드, 내보내기입니다.</li></ol>
+  <div class="tip"><b>실수해도 괜찮아요</b>위쪽의 ↶ 단추를 누르면 바로 전으로 돌아갑니다. 여러 번 눌러도 됩니다.</div>
+  <a class="top" href="#top">차례로</a></section>
+
+<section id="s2"><h2><b>2</b>새 작업 만들기</h2>
+  <p>카드뉴스 하나가 작업 하나입니다. 다른 주제를 만들 때는 꼭 새 작업부터 만드세요. 그러지 않으면 열려 있던 카드가 새 카드로 바뀝니다.</p>
+  <figure><img src="manual/02-top.jpg" alt="위쪽 단추 줄. 내 작업에 1번, 작업 이름 칸에 3번"></figure>
+  <figure><img src="manual/02-new.jpg" alt="내 작업 창. 새 작업 단추에 2번"></figure>
+  <ol class="n"><li>위쪽 <span class="key">내 작업</span>을 누릅니다.</li><li><span class="key">새 작업</span>을 누릅니다.</li><li>이름 칸을 눌러 <code>행복분식 떡볶이</code>라고 적습니다.</li></ol>
+  <a class="top" href="#top">차례로</a></section>
+
+<section id="s3"><h2><b>3</b>글을 카드로 바꾸기</h2>
+  <p>아래 예시 글을 복사해서 따라 해 보세요.</p>
+  <pre id="ex"><button class="copy" type="button">복사</button><span>행복분식 떡볶이 먹고 온 후기
+
+매콤하고 쫄깃해서 자꾸 생각나는 맛이었어요.
+
+📍 기본 정보
+
+- 주소: 행복시 행복로 12
+- 영업시간: 11:00 ~ 20:00
+- 주차: 가게 앞 2대
+
+🍜 떡볶이 맛
+
+떡이 쫄깃하고 양념이 진해요. 처음엔 달콤하고 뒤에 매콤해요.
+
+✨ 이런 분들께 추천드려요
+
+- 매운맛을 좋아하는 분
+- 혼자 가볍게 먹고 싶은 분
+
+#행복분식 #떡볶이맛집</span></pre>
+  <div class="half"><figure><img src="manual/03-paste.jpg" alt="만들기 메뉴, 글 칸, 글을 카드로 나누기 단추에 번호가 붙은 화면"></figure>
+  <div><ol class="n"><li>왼쪽 <span class="key">만들기</span>를 누릅니다.</li><li>글 칸에 예시 글을 붙여넣습니다. (<code>Ctrl + V</code>)</li><li><span class="key">글을 카드로 나누기</span>를 누릅니다.</li></ol>
+  <p>글이 길 때 <b>핵심만</b>은 짧게 줄이고, <b>전부 담기</b>는 빠짐없이 담습니다.</p></div></div>
+  <h3>이렇게 카드 5장이 생깁니다</h3>
+  <figure><img src="manual/03-result.jpg" alt="표지, 기본 정보, 떡볶이 맛, 추천, 마무리 카드 5장이 만들어진 화면"></figure>
+  <div class="tip"><b>잘 나뉘게 쓰는 법</b>첫 줄에는 제목을 씁니다. 소제목은 위아래를 한 줄씩 비웁니다. 목록은 줄 앞에 <code>-</code>를 붙이고 한 칸 띄웁니다.</div>
+  <a class="top" href="#top">차례로</a></section>
+
+<section id="s4"><h2><b>4</b>글 고치기</h2>
+  <p>표지 제목을 짧고 눈에 띄게 바꿔 보겠습니다.</p>
+  <figure><img src="manual/04-edit.jpg" alt="첫 카드, 제목 칸, 태그 칸에 번호가 붙은 화면"></figure>
+  <ol class="n"><li>아래 목록에서 <span class="key">1번 카드</span>를 누릅니다.</li><li><span class="key">제목</span>을 <code>오늘은 떡볶이</code>로 바꾸고, Enter를 누른 뒤 <code>행복분식</code>이라고 적습니다.</li><li><span class="key">태그</span>에 <code>맛집 후기</code>라고 적습니다. 색이 있는 작은 글자로 나옵니다.</li></ol>
+  <h3>글자 강조하기</h3><p>강조할 말을 별표 두 개로 감쌉니다.</p><pre>떡이 **쫄깃하고** 양념이 진해요.</pre>
+  <h3>목록에 설명 붙이기</h3><p><code>|</code> 뒤에 설명을 씁니다. 이 글자는 Shift를 누른 채 Enter 위의 ₩ 단추를 누르면 나옵니다.</p><pre>매운맛을 좋아하는 분 | 먹고 나면 살짝 땀이 나요</pre>
+  <a class="top" href="#top">차례로</a></section>
+
+<section id="s5"><h2><b>5</b>카드 모양과 순서 바꾸기</h2>
+  <div class="half"><figure><img src="manual/05-shapes.jpg" alt="카드 모양 단추 13개"></figure><div><ol class="n"><li>오른쪽 <span class="key">카드 모양</span>에서 마음에 드는 것을 누릅니다. 글은 그대로 두고 모양만 바뀝니다.</li></ol><p>모양마다 글 쓰는 법이 조금 다릅니다. 내용 칸 위에 짧은 안내가 나옵니다.</p></div></div>
+  <figure><img src="manual/05-examples.jpg" alt="목록, 순서, 비교표, 큰 숫자, 막대그래프, 사진 모음 카드 예시"><figcaption>윗줄: 목록, 순서, 비교표. 아랫줄: 큰 숫자, 막대그래프, 사진 모음</figcaption></figure>
+  <table><tr><th>모양</th><th>이럴 때 써요</th><th>내용 칸에 쓰는 법</th></tr>
+  <tr><td>목록</td><td>여러 개를 소개할 때</td><td>떡볶이 | 매콤달콤해요</td></tr><tr><td>순서</td><td>방법을 알려줄 때</td><td>주문하기 | 입구에서 주문해요</td></tr><tr><td>비교표</td><td>둘을 견줄 때</td><td>구분 | 순한맛 | 매운맛</td></tr><tr><td>큰 숫자</td><td>가격이나 할인을 강조할 때</td><td>4,000원 | 떡볶이 1인분</td></tr><tr><td>막대그래프</td><td>크기를 비교할 때</td><td>떡볶이 | 80%</td></tr><tr><td>사진 모음</td><td>사진을 2~4장 보일 때</td><td>사진 설명</td></tr></table>
+  <div class="tip"><b>"글이 많아 글자가 작아졌어요"가 나오면</b>옆에 있는 <span class="key">두 장으로 나누기</span>를 누르세요.</div>
+  <h3>카드를 늘리고, 옮기고, 지우기</h3>
+  <figure><img src="manual/05-cards.jpg" alt="카드 추가, 복제, 앞으로, 뒤로, 삭제 단추에 번호가 붙은 화면"></figure>
+  <ol class="n"><li>새 카드를 넣습니다.</li><li>똑같은 카드를 하나 더 만듭니다.</li><li>한 칸 앞으로 옮깁니다.</li><li>한 칸 뒤로 옮깁니다.</li><li>카드를 지웁니다.</li></ol>
+  <a class="top" href="#top">차례로</a></section>
+
+<section id="s6"><h2><b>6</b>사진 넣기</h2>
+  <figure><img src="manual/06-photo.jpg" alt="표지 카드에 떡볶이 사진을 넣은 화면. 다섯 곳에 번호가 붙어 있음"></figure>
+  <ol class="n"><li>사진을 넣을 <span class="key">카드</span>를 누릅니다.</li><li>왼쪽 <span class="key">사진</span>을 누릅니다.</li><li>여기를 눌러 사진을 고릅니다. 사진을 끌어다 놓아도 됩니다.</li><li>올라온 <span class="key">사진</span>을 누르면 카드에 들어갑니다. 처음 한 장만 올리면 바로 들어가기도 합니다.</li><li>오른쪽에서 사진 자리, 확대, 좌우, 위아래를 맞춥니다. 글자가 잘 안 보이면 <span class="key">사진 어둡게</span>를 올리세요.</li></ol>
+  <div class="tip"><b>사진이 많을 때</b>모두 올린 뒤 <span class="key">사진을 카드에 차례로 넣기</span>를 누르면 빈 카드부터 채워집니다.</div>
+  <a class="top" href="#top">차례로</a></section>
+
+<section id="s7"><h2><b>7</b>얼굴 가리기와 스티커</h2>
+  <h3>손님 얼굴 가리기</h3>
+  <figure><img src="manual/07-mosaic.jpg" alt="얼굴 위에 모자이크를 올린 화면"></figure>
+  <ol class="n"><li>왼쪽 꾸미기에서 <span class="key">모자이크 넣기</span>를 누릅니다.</li><li>네모를 얼굴 위로 끌어다 놓습니다.</li><li>모서리의 하얀 점을 끌어 얼굴이 다 덮이게 키웁니다.</li></ol>
+  <div class="pair"><figure><img src="manual/07-before.jpg" alt="모자이크를 넣기 전 카드"><figcaption>넣기 전</figcaption></figure><figure><img src="manual/07-after.jpg" alt="얼굴에 모자이크를 넣은 카드"><figcaption>넣은 뒤</figcaption></figure></div>
+  <div class="tip warn"><b>올리기 전에 꼭 확인하세요</b>받은 이미지를 크게 열어 얼굴과 차 번호판이 모두 가려졌는지 보세요.</div>
+  <h3>스티커 붙이기</h3>
+  <figure><img src="manual/07-sticker.jpg" alt="불꽃 스티커를 붙이고 기울인 화면"></figure>
+  <ol class="n"><li>스티커를 고릅니다. 예: 🔥</li><li>원하는 곳으로 끌어다 놓습니다.</li><li>노란 점을 돌리면 기울어집니다.</li></ol>
+  <p>지울 때는 스티커를 누르고 오른쪽의 <span class="key">삭제</span>를 누릅니다.</p>
+  <a class="top" href="#top">차례로</a></section>
+
+<section id="s8"><h2><b>8</b>색과 글꼴 바꾸기</h2>
+  <p>왼쪽 <span class="key">디자인</span>에서 고르면 모든 카드가 한꺼번에 바뀝니다.</p>
+  <figure><img src="manual/08-design.jpg" alt="디자인 메뉴에서 빨간 색 조합을 고른 화면"></figure>
+  <ol class="n"><li><span class="key">크기</span> 인스타 게시물은 <code>4:5</code>, 릴스와 스토리는 <code>9:16</code>을 고릅니다.</li><li><span class="key">색 조합</span> 떡볶이에는 첫 줄 맨 오른쪽의 빨간색 '토마토'가 어울립니다.</li><li>누르면 첫 장과 끝 장이 진한 색으로 바뀌어 눈에 띕니다.</li><li><span class="key">글꼴</span> 귀여운 느낌은 주아, 힘 있는 느낌은 검은고딕이 좋습니다.</li></ol>
+  <a class="top" href="#top">차례로</a></section>
+
+<section id="s9"><h2><b>9</b>이름과 로고 넣기</h2>
+  <div class="half"><figure><img src="manual/09-brand.jpg" alt="브랜드 메뉴. 이름, SNS 계정, 로고, 저장 단추"></figure>
+  <ol class="n"><li>왼쪽 <span class="key">브랜드</span>를 누릅니다.</li><li>이름과 SNS 계정을 적습니다. 예: HappyCheon, happycheon</li><li>로고가 있으면 <span class="key">로고 고르기</span>를 누릅니다. 이름 대신 로고가 나옵니다.</li><li>이 단추를 누르면 다음에 만드는 새 작업에도 자동으로 들어갑니다.</li></ol></div>
+  <a class="top" href="#top">차례로</a></section>
+
+<section id="s10"><h2><b>10</b>SNS에 올릴 글 만들기</h2>
+  <div class="half"><figure><img src="manual/10-caption.jpg" alt="캡션 메뉴에서 인스타 글을 채운 화면"></figure>
+  <div><ol class="n"><li>왼쪽 <span class="key">캡션</span>을 누릅니다.</li><li>올릴 곳을 고릅니다. 예: 인스타</li><li><span class="key">카드 내용으로 채우기</span>를 누릅니다.</li><li>어색한 곳을 고칩니다.</li><li><span class="key">캡션 복사</span>를 누르고 인스타그램에 붙여넣습니다.</li></ol><p>인스타, 스레드, 페이스북, 블로그 글은 따로따로 저장됩니다.</p></div></div>
+  <a class="top" href="#top">차례로</a></section>
+
+<section id="s11"><h2><b>11</b>파일로 받기</h2>
+  <figure><img src="manual/11-export.jpg" alt="내보내기 창. 전체 ZIP 단추에 2번"></figure>
+  <ol class="n"><li>맨 위 <span class="key">내보내기</span>를 누릅니다.</li><li>보통은 <span class="key">전체 ZIP</span>을 누르면 됩니다. 카드와 캡션을 한 번에 받습니다.</li><li>다운로드 폴더에서 받은 파일을 마우스 오른쪽 단추로 누르고 압축을 풉니다.</li></ol>
+  <table><tr><th>단추</th><th>이럴 때 써요</th></tr><tr><td>지금 카드만</td><td>한 장만 필요할 때</td></tr><tr><td>전체 ZIP</td><td>인스타에 여러 장을 올릴 때</td></tr><tr><td>PDF</td><td>인쇄하거나 문서로 보낼 때</td></tr><tr><td>영상</td><td>릴스로 올릴 때. 소리는 없으니 올릴 때 음악을 넣으세요</td></tr></table>
+  <div class="tip"><b>영상은 시간이 걸려요</b>카드 5장에 3초씩이면 15초쯤 걸립니다. 끝날 때까지 창을 닫지 마세요.</div>
+  <a class="top" href="#top">차례로</a></section>
+
+<section id="s12"><h2><b>12</b>휴대폰에서 이어 하기</h2>
+  <p>작업은 지금 쓰는 브라우저에 자동으로 저장됩니다. 다른 기기에서도 열려면 클라우드에 올려야 합니다.</p>
+  <figure><img src="manual/12-cloud.jpg" alt="클라우드 저장 창의 로그인과 새로 가입 단추"></figure>
+  <ol class="n"><li>PC에서 위쪽 <span class="key">클라우드</span>를 누릅니다.</li><li>이메일과 비밀번호를 적고 <span class="key">로그인</span>합니다. 처음이면 <span class="key">새로 가입</span>을 누르고, 받은 메일의 링크를 누른 뒤 로그인하세요.</li><li><span class="key">지금 작업 올리기</span>를 누릅니다.</li><li>휴대폰에서 같은 주소를 열고 같은 이메일로 로그인합니다.</li><li>목록에서 작업을 찾아 <span class="key">열기</span>를 누릅니다.</li></ol>
+  <div class="tip"><b>고친 뒤에는 다시 올리세요</b>클라우드에는 자동으로 올라가지 않습니다. <span class="key">지금 작업 올리기</span>를 다시 눌러야 다른 기기에도 바뀝니다.</div>
+  <div class="half"><figure><img src="manual/12-phone.jpg" alt="휴대폰에서 본 앱 화면"></figure><div><h3>휴대폰 화면은 이렇게 달라요</h3><p>카드가 위에, 메뉴가 아래에 있습니다. PC에서 오른쪽에 있던 칸은 <span class="key">카드 수정</span> 메뉴에 들어 있습니다.</p><p>메뉴 줄을 옆으로 밀면 브랜드와 캡션도 나옵니다.</p></div></div>
+  <a class="top" href="#top">차례로</a></section>
+
+<section id="s13"><h2><b>13</b>AI에게 내용 맡기기</h2>
+  <p>써 둔 글이 없을 때 좋습니다. 챗GPT, 클로드, 제미나이 중 쓰시는 것을 이용하세요.</p>
+  <div class="half"><figure><img src="manual/13-ai.jpg" alt="AI로 만들기 칸. 주제, 요청문 복사, AI의 답, 카드 만들기 단추에 번호"></figure>
+  <ol class="n"><li>주제를 적습니다. 예: 떡볶이 맛있게 만드는 법</li><li><span class="key">1. 요청문 복사</span>를 누릅니다.</li><li>쓰시는 AI에 붙여넣고 보냅니다. (이 앱 밖에서 합니다)</li><li>AI의 답을 처음부터 끝까지 복사해 이 칸에 붙여넣습니다.</li><li><span class="key">2. 답으로 카드 만들기</span>를 누릅니다.</li></ol></div>
+  <div class="tip warn"><b>숫자와 주소는 꼭 확인하세요</b>AI가 쓴 가격, 주소, 날짜는 틀릴 수 있습니다.</div>
+  <a class="top" href="#top">차례로</a></section>
+
+<section id="s14"><h2><b>14</b>막힐 때 보기</h2>
+  <table><tr><th>이런 일이 생기면</th><th>이렇게 하세요</th></tr>
+  <tr><td>잘못 눌렀어요</td><td>위쪽 ↶ 단추를 누릅니다.</td></tr>
+  <tr><td>만들던 카드가 안 보여요</td><td>위쪽 <b>내 작업</b>에서 찾아 엽니다.</td></tr>
+  <tr><td>휴대폰에 작업이 없어요</td><td>PC에서 <b>클라우드 → 지금 작업 올리기</b>를 누릅니다.</td></tr>
+  <tr><td>사진이 안 올라가요</td><td>JPG나 PNG 사진으로 바꿔 올립니다.</td></tr>
+  <tr><td>글자가 사진에 묻혀요</td><td>카드 수정에서 <b>사진 어둡게</b>를 올립니다.</td></tr>
+  <tr><td>글자 위치가 이상해요</td><td>카드 수정 맨 아래 <b>위치와 색 처음대로</b>를 누릅니다.</td></tr>
+  <tr><td>가입 메일이 안 와요</td><td>스팸함을 봅니다. 없으면 이메일 주소를 다시 확인합니다.</td></tr>
+  <tr><td>화면이 예전 그대로예요</td><td>PC에서 <code>Ctrl + F5</code>를 누릅니다.</td></tr></table>
+  <div class="tip warn"><b>중요한 작업은 한 번 더 저장하세요</b>인터넷 사용 기록을 지우면 브라우저에 있던 작업도 지워질 수 있습니다. 클라우드에 올리거나, 내 작업에서 <b>지금 작업을 파일로 저장</b>을 눌러 두세요.</div>
+  <a class="top" href="#top">차례로</a></section>
+</main>
+<script>
+document.querySelector('.copy').onclick = async e => {
+  const b = e.target, s = document.querySelector('#ex span');
+  try { await navigator.clipboard.writeText(s.textContent); b.textContent = '복사했어요'; }
+  catch (x) { getSelection().selectAllChildren(s); b.textContent = document.execCommand('copy') ? '복사했어요' : 'Ctrl+C를 누르세요'; }
+  setTimeout(() => b.textContent = '복사', 2500);
+};
+</script>
+</body>
+</html>

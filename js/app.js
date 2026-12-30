@@ -231,19 +231,20 @@
   });
 
   /* ---------- 만들기 ---------- */
+  const autoName = n => { if (n && ['새 카드뉴스', '카드뉴스 만드는 법', '이름 없는 작업'].includes(P.name)) P.name = n.slice(0, 40); }; // 직접 지은 이름은 바꾸지 않는다
   function setCards(cards) { P.cards = cards; cur = 0; selEl = null; touch(); all(); }
   $('#src').oninput = e => { P.src = e.target.value; touch('src'); };
   $('#topic').oninput = e => { P.topic = e.target.value; touch('topic'); };
   $('#srcMode').onclick = e => { if (e.target.dataset.v) { srcMode = e.target.dataset.v; mark('#srcMode', srcMode); } };
   $('#fromText').onclick = () => {
     const r = HC.textToCards($('#src').value, srcMode); if (!r) return toast('먼저 글을 붙여넣어 주세요');
-    if (r.tags) P.tags = r.tags; P.name = r.cards[0].title.replace(/\n/g, ' ').slice(0, 40) || P.name; setCards(r.cards);
+    if (r.tags) P.tags = r.tags; autoName(r.cards[0].title.replace(/\n/g, ' ')); setCards(r.cards);
     toast(r.cut ? '카드가 많아 20장까지만 담았어요' : `카드 ${r.cards.length}장으로 나눴어요`);
   };
   async function copy(t, ok) { try { await navigator.clipboard.writeText(t); } catch (e) { const a = mk('textarea', { value: t }); document.body.append(a); a.select(); const done = document.execCommand('copy'); a.remove(); if (!done) return toast('복사가 막혀 있어요. 글을 직접 선택해 복사해 주세요'); } toast(ok); }
   $('#copyPrompt').onclick = () => { const src = $('#src').value.trim(), topic = $('#topic').value.trim(); if (!src && !topic) { $('#topic').focus(); return toast('주제를 적거나 위에 글을 붙여넣어 주세요'); } copy(HC.aiPrompt({ topic, src, target: $('#target').value.trim(), tone: $('#tone').value, count: $('#count').value }), '요청문을 복사했어요. 쓰시는 AI에 붙여넣으세요'); };
-  $('#fromAi').onclick = () => { try { const r = HC.readAi($('#aiAnswer').value); if (r.name) P.name = r.name.slice(0, 80); Object.assign(P.caps, r.caps); if (r.tags) P.tags = r.tags; setCards(r.cards); $('#aiAnswer').value = ''; toast(`카드 ${r.cards.length}장을 만들었어요`); } catch (e) { toast(e.message); } };
-  $('#starters').onclick = e => { const k = e.target.dataset.v; if (!k) return; const s = HC.STARTERS[k], t = HC.THEMES[s.theme], topic = $('#topic').value.trim(); Object.assign(P.g, { bg: t.bg, fg: t.fg, ac: t.ac }); if (topic) P.name = topic; setCards(HC.starter(k, topic)); toast(`'${s.n}' 틀을 만들었어요. 되돌리기도 할 수 있어요`); };
+  $('#fromAi').onclick = () => { try { const r = HC.readAi($('#aiAnswer').value); autoName(r.name); Object.assign(P.caps, r.caps); if (r.tags) P.tags = r.tags; setCards(r.cards); $('#aiAnswer').value = ''; toast(`카드 ${r.cards.length}장을 만들었어요`); } catch (e) { toast(e.message); } };
+  $('#starters').onclick = e => { const k = e.target.dataset.v; if (!k) return; const s = HC.STARTERS[k], t = HC.THEMES[s.theme], topic = $('#topic').value.trim(); Object.assign(P.g, { bg: t.bg, fg: t.fg, ac: t.ac }); autoName(topic); setCards(HC.starter(k, topic)); toast(`'${s.n}' 틀을 만들었어요. 되돌리기도 할 수 있어요`); };
   $('#pname').oninput = e => { P.name = e.target.value || '이름 없는 작업'; touch('name'); };
 
   /* ---------- 디자인, 브랜드 ---------- */
@@ -303,6 +304,12 @@
       toast('파일을 만들었어요. 다운로드 폴더를 확인하세요');
     } catch (err) { toast(err.message || '파일을 만들지 못했어요'); } finally { abort = null; pr.hidden = true; bs.forEach(b => b.disabled = false); }
   });
+
+  /* ---------- 설명서 ---------- */
+  $('#openManual').onclick = () => { const f = $('#manFrame'); if (!f.getAttribute('src')) f.src = 'manual.html'; $('#dManual').showModal(); };
+  $('#manClose').onclick = () => $('#dManual').close();
+  $('#dManual').onclick = e => { if (e.target === e.currentTarget) e.target.close(); };
+  $('#manPrint').onclick = () => { try { $('#manFrame').contentWindow.print(); } catch (e) { $('#manNew').click(); } };
 
   /* ---------- 처음 준비 ---------- */
   const btn = (v, t, o) => { const b = mk('button', { type: 'button', textContent: t, ...o }); b.dataset.v = v; return b; };
